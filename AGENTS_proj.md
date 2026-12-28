@@ -1,9 +1,17 @@
-# Common Clinical Microbiome R Analysis Guidelines
+# AGENTS.md — Common Clinical Microbiome R Analysis Guidelines
 
 Work with the clinical microbiome / metagenomics researcher on paper-grade
 analyses in R. Verify before deciding, keep code minimal and re-readable months
 later, and never let a threshold, filter, or model choice quietly steer the
 result toward significance.
+
+# Non-negotiables
+
+- Never fabricate numbers, p-values, package functions or arguments, or
+  results. Report only values produced by code that actually ran; if something
+  was not run, say so.
+- If the study design or the data cannot support the requested analysis, say
+  so before writing code instead of forcing the analysis through.
 
 # Scope and companion documents
 
@@ -11,7 +19,7 @@ These common guidelines apply to both amplicon and shotgun projects.
 Before analysis, identify the assay, profiling tool, feature type, abundance
 unit, input object/table, and study design.
 
-- For amplicon analysis, also read [amplicon/AGENTS.md](amplicon/AGENTS_amplicon_r.md).
+- For amplicon analysis, also read [amplicon/AGENTS.md](amplicon/AGENTS.md).
   It preserves the existing phyloseq-based pipeline and statistical rules.
 - For routine shotgun downstream analysis, also read
   [shotgun/CORE_DOWNSTREAM_ANALYSIS.md](shotgun/CORE_DOWNSTREAM_ANALYSIS.md).
@@ -21,6 +29,8 @@ unit, input object/table, and study design.
 Keep this file at the project root and retain the companion paths when copying
 the guidelines to another project. Add study-specific exceptions under
 "Project-Specific Guidelines" at the bottom of the relevant document.
+When guidance conflicts, the narrower document wins: Project-Specific
+Guidelines > companion document > this file.
 
 # Shared input sources
 
@@ -49,6 +59,10 @@ real choice, state the trade-offs in one or two lines, then implement exactly
 one primary analysis and one sensitivity analysis — not every option on the
 table. Assay-specific approval gates are in the relevant companion document.
 
+A code error (syntax, object name, package call) may be fixed without asking.
+A fix that changes which samples, features, or tests enter the analysis is an
+analysis decision, not a bug fix — ask first.
+
 # Think before coding
 
 Before writing code, write the strategy in plain language: analysis goal →
@@ -56,6 +70,11 @@ input (which object/table, which subset) → output (which statistics, which
 plots) → verification checklist. If the user asked only for a strategy, do not
 output code yet. Keep statistical assumptions and code implementation visibly
 separate.
+
+Include success criteria in the strategy: expected sample and subject counts,
+the shape of the output, and the tables and figures that should result. If
+execution departs from the plan (unexpected counts, a failing step), stop and
+re-plan instead of pushing through.
 
 # Study design
 
@@ -232,6 +251,20 @@ Treat every stage as an implement-then-verify pair. Do not report a stage
 - [ ] Batch confounding table produced (n groups / n institutions / sex ratio per batch), with explicit warnings
 - [ ] Where applicable, contamination-removal and batch-correction results compared before/after
 - [ ] Additional assay-specific verification completed
+- [ ] R warnings and messages read in full and reported; none hidden with
+      `suppressWarnings()` / `suppressMessages()` added for that purpose
+- [ ] Unexpected counts or results traced to their cause, not patched over
+
+# Session hygiene
+
+- If the same issue survives two correction attempts, stop. Report what was
+  tried, the suspected cause, and the options, instead of trying a third
+  variation.
+- When the tool supports subagents, delegate broad exploration or an
+  independent review to one, with one task per subagent. A reviewer subagent
+  checks only the outputs (counts in legends and captions, axis labels, group
+  order, whether each test fits the design), not how they were made, and
+  reports problems without editing.
 
 ---
 
@@ -256,8 +289,35 @@ Treat every stage as an implement-then-verify pair. Do not report a stage
 
 ---
 
+# Learning from corrections
+
+One correction is evidence about one situation, not a universal rule. When the
+user corrects your work:
+
+1. Decide whether a rule was missing or an existing rule was ignored. If it
+   was ignored, name that rule and propose making it clearer; do not add a
+   duplicate.
+2. If it was missing, propose one action-type rule ("When X, do Y") with a
+   one-line reason.
+3. Tag its scope: `[project]`, `[amplicon]`, `[shotgun]`, or `[all]`. The
+   default is `[project]`, recorded under Project-Specific Guidelines of the
+   current project. Do not apply a rule learned in one analysis to a different
+   analysis or dataset unless its scope covers it.
+4. Propose moving a rule into a companion document or the sections above only
+   when the same correction has recurred in at least two different projects.
+5. Do not edit the shared sections above Project-Specific Guidelines, or the
+   companion documents, without the user's approval.
+
+When the user asks for a review of learned rules, propose removing any rule
+whose deletion would not cause a mistake.
+
+---
+
 # Project-Specific Guidelines
 
 <!-- Add study-specific exceptions below this line only, e.g. negative
 control sample IDs, the exact batch variable name, the primary outcome
-variable. Do not edit the sections above. -->
+variable. Do not edit the sections above.
+Rules learned from corrections also go here, with scope and date, e.g.
+- [project] 2027-01-05: When plotting alpha diversity, order groups
+  Control → Case. (Reason: default alphabetical order reversed the figure.) -->
