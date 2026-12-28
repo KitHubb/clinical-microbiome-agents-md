@@ -313,6 +313,43 @@ whose deletion would not cause a mistake.
 
 ---
 
+# Project memory files
+
+Keep what is read every session separate from what is looked up only when
+needed. A rule buried in a long running log is a rule the agent will not
+reliably follow.
+
+| File | Read | Content | How it changes |
+|---|---|---|---|
+| `AGENTS.md` (project root) | Every session | Study goal, group definitions, figure and coding rules, scoped Lessons | Edit in place; replace outdated values. Keep under ~200 lines |
+| `STATUS.md` | Every session | Work in progress, open questions, next steps | Overwrite with the current state; not a log |
+| `DECISIONS.md` | When a decision is relevant | One row per analysis decision: item, current value, status, date, what it superseded | Mark old rows `superseded`; add a new row. Never delete rows |
+| `docs/` (e.g. `figure_style.md`) | Only for that kind of task | Palettes, reference code locations, figure sizes | Edit in place |
+| `logs/YYYY-MM.md` | Only when past context is needed | Dated record of requests, scripts, inputs, outputs, verification | Append only; split by month |
+
+Example `DECISIONS.md` row:
+
+| Item | Current value | Status | Date | Supersedes |
+|---|---|---|---|---|
+| 16S rarefaction depth | 10,000 | accepted | 2026-12-09 | 5,000 |
+
+# Session start and end
+
+- At the start: read `AGENTS.md` and `STATUS.md`. Search `logs/` only when
+  past context is needed. Before a figure task, read the relevant file in
+  `docs/`.
+- Take current inputs and settings from `DECISIONS.md`, not from older log
+  entries.
+- At the end:
+  1. Append a dated entry to `logs/YYYY-MM.md`.
+  2. Overwrite `STATUS.md` with the current state.
+  3. If an analysis decision changed, mark the old `DECISIONS.md` row
+     `superseded` and add a new row.
+  4. If a rule should apply to future work, propose an edit to `AGENTS.md`
+     with its scope tag (see "Learning from corrections"). Do not record a
+     standing rule only in the log.
+---
+
 # Project-Specific Guidelines
 
 <!-- Add study-specific exceptions below this line only, e.g. negative
