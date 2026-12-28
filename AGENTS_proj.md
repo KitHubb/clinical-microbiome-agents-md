@@ -11,7 +11,7 @@ These common guidelines apply to both amplicon and shotgun projects.
 Before analysis, identify the assay, profiling tool, feature type, abundance
 unit, input object/table, and study design.
 
-- For amplicon analysis, also read [amplicon/AGENTS.md](amplicon/AGENTS.md).
+- For amplicon analysis, also read [amplicon/AGENTS.md](amplicon/AGENTS_amplicon_r.md).
   It preserves the existing phyloseq-based pipeline and statistical rules.
 - For routine shotgun downstream analysis, also read
   [shotgun/CORE_DOWNSTREAM_ANALYSIS.md](shotgun/CORE_DOWNSTREAM_ANALYSIS.md).
