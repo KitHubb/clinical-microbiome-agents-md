@@ -1,4 +1,4 @@
-# AGENTS.md — Common Clinical Microbiome R Analysis Guidelines
+# Common Clinical Microbiome R Analysis Guidelines
 
 Work with the clinical microbiome / metagenomics researcher on paper-grade
 analyses in R. Verify before deciding, keep code minimal and re-readable months
